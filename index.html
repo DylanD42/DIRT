@@ -682,43 +682,6 @@
     </div>
   </section>
 
-  <section id="shop" class="shop-section">
-    <div class="container">
-      <div class="section-top">
-        <div>
-          <div class="section-label">Buy Now</div>
-          <h2>Shop Premium Dirt Products</h2>
-        </div>
-        <p class="section-note">
-          Add dirt-themed essentials to your cart and watch the total update live.
-        </p>
-      </div>
-
-      <div class="shop-grid">
-        <div class="shop-items">
-          <h3 style="font-size:1.6rem;">Available Items</h3>
-          <div class="shop-list" id="shopList"></div>
-        </div>
-
-        <div class="cart-panel">
-          <h3 style="font-size:1.6rem; margin-bottom: 10px;">Your Cart</h3>
-          <div id="cartItems">
-            <div class="cart-empty">Your cart is full of potential.</div>
-          </div>
-          <div class="cart-total">
-            <span>Total</span>
-            <span id="cartTotal">$0.00</span>
-          </div>
-          <button class="checkout-btn" id="checkoutBtn">Checkout</button>
-          <button class="clear-btn" id="clearCartBtn">Clear Cart</button>
-          <div class="checkout-message" id="checkoutMessage">
-            Sorry — we did not actually add checkout. Please imagine completing your dirt purchase.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="gallery">
     <div class="container">
       <div class="gallery-wrap">
@@ -770,16 +733,43 @@
           </p>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:center;">
-          <!-- Replace the src below with your video file or YouTube embed -->
-          <video controls style="width:100%; max-width:500px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
-            <source src="media/video.mp4" type="video/mp4">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;">
+          <video id="testimonialPlayer" controls style="width:100%; max-width:500px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
             Your browser does not support the video tag.
           </video>
+          <div style="margin-top:14px; width:100%; max-width:500px; display:flex; justify-content:space-between; gap:12px; align-items:center; color:#d6d3d1;">
+            <button id="prevTestimonialBtn" class="bottom-buy-btn" style="padding:10px 16px;">Previous</button>
+            <div id="testimonialStatus" style="text-align:center; flex:1; font-size:0.95rem; color:#e7e5e4;">Testimonial 1 of 3</div>
+            <button id="nextTestimonialBtn" class="bottom-buy-btn" style="padding:10px 16px;">Next</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <footer id="references" style="background:#1c1917; color:#e7e5e4; padding:40px 20px; margin-top:60px;">
+  <div class="container" style="max-width:1200px; margin:0 auto;">
+    <h2 style="font-size:1.6rem; margin-bottom:16px;">Image References & Sources</h2>
+    <p style="margin-bottom:16px; color:#a8a29e;">
+      All images and visual assets used in this presentation are credited below.
+    </p>
+
+    <div style="display:grid; gap:10px; font-size:0.95rem;">
+      <p><strong>Main Jar Image:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+      <p><strong>Gallery Image 1:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+      <p><strong>Gallery Image 2:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+      <p><strong>Gallery Image 3:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+      <p><strong>Gallery Image 4:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+      <p><strong>Other Sources:</strong> <a href="https://example.com" target="_blank" style="color:#fcd34d;">Paste image link here</a></p>
+    </div>
+
+    <p style="margin-top:24px; font-size:0.85rem; color:#78716c;">
+      © 2026 Jar of Dirt Industries. All rights reserved. Dirt is natural. Results may vary.
+    </p>
+  </div>
+</footer>
+
+  
 
   <button class="top-button" id="topButton">Top</button>
 
@@ -848,13 +838,8 @@
     ];
 
     const reasonsGrid = document.getElementById('reasonsGrid');
-    const shopList = document.getElementById('shopList');
     const overlayShopList = document.getElementById('overlayShopList');
-    const cartItems = document.getElementById('cartItems');
-    const cartTotal = document.getElementById('cartTotal');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    const clearCartBtn = document.getElementById('clearCartBtn');
-    const checkoutMessage = document.getElementById('checkoutMessage');
+    
     const floatingBuyTab = document.getElementById('floatingBuyTab');
     const bottomBuyBtn = document.getElementById('bottomBuyBtn');
     const shopOverlay = document.getElementById('shopOverlay');
@@ -863,8 +848,60 @@
     const overlayCartTotal = document.getElementById('overlayCartTotal');
     const overlayCheckoutBtn = document.getElementById('overlayCheckoutBtn');
     const overlayCheckoutMessage = document.getElementById('overlayCheckoutMessage');
+    const testimonialPlayer = document.getElementById('testimonialPlayer');
+    const testimonialStatus = document.getElementById('testimonialStatus');
+    const prevTestimonialBtn = document.getElementById('prevTestimonialBtn');
+    const nextTestimonialBtn = document.getElementById('nextTestimonialBtn');
 
     const cart = [];
+const testimonialVideos = [
+  {
+    label: 'Testimonial 1',
+    sources: [
+      { src: 'media/video-1.mp4', type: 'video/mp4' },
+    ]
+  },
+  {
+    label: 'Testimonial 2',
+    sources: [
+      { src: 'media/video-2.mp4', type: 'video/mp4' },
+    ]
+  }
+];
+
+let currentTestimonialIndex = 0;
+
+function loadTestimonial(index) {
+  currentTestimonialIndex = (index + testimonialVideos.length) % testimonialVideos.length;
+  const selected = testimonialVideos[currentTestimonialIndex];
+
+  testimonialPlayer.innerHTML = '';
+
+  selected.sources.forEach(sourceData => {
+    const source = document.createElement('source');
+    source.src = sourceData.src;
+    source.type = sourceData.type;
+    testimonialPlayer.appendChild(source);
+  });
+
+  testimonialStatus.textContent = `${selected.label} (${currentTestimonialIndex + 1} of ${testimonialVideos.length})`;
+  testimonialPlayer.load();
+}
+
+testimonialPlayer.addEventListener('ended', () => {
+  loadTestimonial(currentTestimonialIndex + 1);
+  testimonialPlayer.play().catch(() => {});
+});
+
+prevTestimonialBtn.addEventListener('click', () => {
+  loadTestimonial(currentTestimonialIndex - 1);
+});
+
+nextTestimonialBtn.addEventListener('click', () => {
+  loadTestimonial(currentTestimonialIndex + 1);
+});
+
+loadTestimonial(0);
 
     talkingPoints.forEach((point, index) => {
       const card = document.createElement('div');
@@ -879,20 +916,6 @@
     });
 
     products.forEach((product, index) => {
-      const item = document.createElement('div');
-      item.className = 'shop-item';
-      item.innerHTML = `
-        <div>
-          <h3>${product.name}</h3>
-          <p>${product.description}</p>
-        </div>
-        <div>
-          <div class="price">$${product.price.toFixed(2)}</div>
-          <button class="add-btn" data-index="${index}">Add to Cart</button>
-        </div>
-      `;
-      shopList.appendChild(item);
-
       const overlayItem = document.createElement('div');
       overlayItem.className = 'overlay-item';
       overlayItem.innerHTML = `
@@ -910,9 +933,7 @@
 
     function renderCart() {
       if (cart.length === 0) {
-        cartItems.innerHTML = '<div class="cart-empty">Your cart is full of potential.</div>';
         overlayCartItems.innerHTML = '<div class="cart-empty">Your popup cart is full of possibility.</div>';
-        cartTotal.textContent = '$0.00';
         overlayCartTotal.textContent = '$0.00';
         return;
       }
@@ -925,20 +946,11 @@
         grouped[item.name].quantity += 1;
       });
 
-      cartItems.innerHTML = '';
       overlayCartItems.innerHTML = '';
       let total = 0;
 
       Object.values(grouped).forEach(item => {
         total += item.price * item.quantity;
-        const row = document.createElement('div');
-        row.className = 'cart-line';
-        row.innerHTML = `
-          <span>${item.name} x${item.quantity}</span>
-          <span>$${(item.price * item.quantity).toFixed(2)}</span>
-        `;
-        cartItems.appendChild(row);
-
         const overlayRow = document.createElement('div');
         overlayRow.className = 'cart-line';
         overlayRow.innerHTML = `
@@ -948,23 +960,44 @@
         overlayCartItems.appendChild(overlayRow);
       });
 
-      cartTotal.textContent = `$${total.toFixed(2)}`;
       overlayCartTotal.textContent = `$${total.toFixed(2)}`;
     }
 
     function addProductToCart(index) {
       cart.push(products[index]);
-      checkoutMessage.classList.remove('show');
       overlayCheckoutMessage.classList.remove('show');
-      renderCart();
+      function loadTestimonial(index) {
+      currentTestimonialIndex = (index + testimonialVideos.length) % testimonialVideos.length;
+      const selected = testimonialVideos[currentTestimonialIndex];
+      testimonialPlayer.innerHTML = '';
+
+      selected.sources.forEach(sourceData => {
+        const source = document.createElement('source');
+        source.src = sourceData.src;
+        source.type = sourceData.type;
+        testimonialPlayer.appendChild(source);
+      });
+
+      testimonialStatus.textContent = `${selected.label} (${currentTestimonialIndex + 1} of ${testimonialVideos.length})`;
+      testimonialPlayer.load();
     }
 
-    shopList.addEventListener('click', (event) => {
-      if (event.target.classList.contains('add-btn')) {
-        const index = Number(event.target.dataset.index);
-        addProductToCart(index);
-      }
+    testimonialPlayer.addEventListener('ended', () => {
+      loadTestimonial(currentTestimonialIndex + 1);
+      testimonialPlayer.play().catch(() => {});
     });
+
+    prevTestimonialBtn.addEventListener('click', () => {
+      loadTestimonial(currentTestimonialIndex - 1);
+    });
+
+    nextTestimonialBtn.addEventListener('click', () => {
+      loadTestimonial(currentTestimonialIndex + 1);
+    });
+
+    renderCart();
+    loadTestimonial(0);
+    }
 
     overlayShopList.addEventListener('click', (event) => {
       if (event.target.classList.contains('add-btn')) {
@@ -973,16 +1006,7 @@
       }
     });
 
-    clearCartBtn.addEventListener('click', () => {
-      cart.length = 0;
-      checkoutMessage.classList.remove('show');
-      overlayCheckoutMessage.classList.remove('show');
-      renderCart();
-    });
-
-    checkoutBtn.addEventListener('click', () => {
-      checkoutMessage.classList.add('show');
-    });
+    
 
     overlayCheckoutBtn.addEventListener('click', () => {
       overlayCheckoutMessage.classList.add('show');
