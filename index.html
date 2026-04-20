@@ -18,7 +18,12 @@
       line-height: 1.6;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     header {
+      position: relative;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -264,6 +269,275 @@
       color: #92400e;
     }
 
+    .shop-section {
+      padding-top: 30px;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .shop-items,
+    .cart-panel {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      border: 1px solid #e7e5e4;
+    }
+
+    .shop-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .shop-item {
+      border: 1px solid #e7e5e4;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      background: #fafaf9;
+    }
+
+    .shop-item h3 {
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+
+    .shop-item p {
+      color: #57534e;
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .add-btn,
+    .checkout-btn,
+    .clear-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .add-btn:hover,
+    .checkout-btn:hover,
+    .clear-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .add-btn {
+      background: #b45309;
+      color: white;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #1c1917;
+      color: white;
+      margin-top: 18px;
+    }
+
+    .clear-btn {
+      width: 100%;
+      background: #fde68a;
+      color: #1c1917;
+      margin-top: 10px;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e7e5e4;
+      color: #44403c;
+    }
+
+    .cart-empty {
+      color: #78716c;
+      padding: 12px 0;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-top: 18px;
+      color: #1c1917;
+    }
+
+    .checkout-message {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: bold;
+      display: none;
+    }
+
+    .checkout-message.show {
+      display: block;
+    }
+
+    .floating-buy-tab {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      border: none;
+      background: #b45309;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-buy-tab:hover,
+    .bottom-buy-btn:hover,
+    .overlay-close:hover,
+    .overlay-checkout-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .shop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+    }
+
+    .shop-overlay.show {
+      display: flex;
+    }
+
+    .overlay-card {
+      width: min(720px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      position: relative;
+    }
+
+    .overlay-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: #1c1917;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .overlay-items {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .overlay-item {
+      border: 1px solid #e7e5e4;
+      border-radius: 20px;
+      padding: 16px;
+      background: #fafaf9;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .overlay-item h3 {
+      margin-bottom: 4px;
+      font-size: 1.1rem;
+    }
+
+    .overlay-item p {
+      color: #57534e;
+      font-size: 0.93rem;
+    }
+
+    .overlay-price {
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 8px;
+      text-align: right;
+    }
+
+    .overlay-cart {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e7e5e4;
+    }
+
+    .overlay-cart-items {
+      margin-top: 12px;
+    }
+
+    .overlay-cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-top: 14px;
+    }
+
+    .overlay-checkout-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: #1c1917;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .bottom-buy-wrap {
+      margin-top: 26px;
+    }
+
+    .bottom-buy-btn {
+      border: none;
+      background: #1c1917;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
     .top-button {
       position: fixed;
       bottom: 20px;
@@ -283,7 +557,32 @@
       display: block;
     }
 
+    @media (max-width: 900px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 640px) {
+      .floating-buy-tab {
+        top: 14px;
+        right: 14px;
+        padding: 12px 16px;
+      }
+
+      .overlay-card {
+        padding: 20px;
+      }
+
+      .overlay-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .overlay-price {
+        text-align: left;
+      }
+
       .gallery-grid {
         grid-template-columns: 1fr;
       }
@@ -294,13 +593,51 @@
 
       .final-pitch,
       .card,
-      .placeholder-box {
+      .placeholder-box,
+      .shop-items,
+      .cart-panel {
         padding: 20px;
+      }
+
+      .shop-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .price {
+        text-align: left;
       }
     }
   </style>
 </head>
 <body>
+  <button class="floating-buy-tab" id="floatingBuyTab">Buy Now</button>
+
+  <div class="shop-overlay" id="shopOverlay" aria-hidden="true">
+    <div class="overlay-card">
+      <button class="overlay-close" id="overlayClose" aria-label="Close buy now popup">✕</button>
+      <div class="section-label">Buy Now</div>
+      <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 10px;">Grab Your Dirt Before It Sells Out</h2>
+      <p style="color:#57534e;">Add products to your cart here, watch the total change live, and then discover that checkout is still gloriously unfinished.</p>
+
+      <div class="overlay-items" id="overlayShopList"></div>
+
+      <div class="overlay-cart">
+        <h3 style="font-size:1.35rem;">Popup Cart</h3>
+        <div class="overlay-cart-items" id="overlayCartItems">
+          <div class="cart-empty">Your popup cart is full of possibility.</div>
+        </div>
+        <div class="overlay-cart-total">
+          <span>Total</span>
+          <span id="overlayCartTotal">$0.00</span>
+        </div>
+        <button class="overlay-checkout-btn" id="overlayCheckoutBtn">Checkout</button>
+        <div class="checkout-message" id="overlayCheckoutMessage">
+          Sorry — we still did not add checkout. Please imagine a very successful dirt transaction.
+        </div>
+      </div>
+    </div>
+  </div>
   <header>
     <div class="hero container">
       <div>
@@ -345,6 +682,43 @@
     </div>
   </section>
 
+  <section id="shop" class="shop-section">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-label">Buy Now</div>
+          <h2>Shop Premium Dirt Products</h2>
+        </div>
+        <p class="section-note">
+          Add dirt-themed essentials to your cart and watch the total update live.
+        </p>
+      </div>
+
+      <div class="shop-grid">
+        <div class="shop-items">
+          <h3 style="font-size:1.6rem;">Available Items</h3>
+          <div class="shop-list" id="shopList"></div>
+        </div>
+
+        <div class="cart-panel">
+          <h3 style="font-size:1.6rem; margin-bottom: 10px;">Your Cart</h3>
+          <div id="cartItems">
+            <div class="cart-empty">Your cart is full of potential.</div>
+          </div>
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+          <button class="clear-btn" id="clearCartBtn">Clear Cart</button>
+          <div class="checkout-message" id="checkoutMessage">
+            Sorry — we did not actually add checkout. Please imagine completing your dirt purchase.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="gallery">
     <div class="container">
       <div class="gallery-wrap">
@@ -377,6 +751,9 @@
           foundational, and useful resources on the planet.
         </p>
         <div class="closing-line">Buy the jar. Support the ground beneath everything.</div>
+        <div class="bottom-buy-wrap">
+          <button class="bottom-buy-btn" id="bottomBuyBtn">Buy Now</button>
+        </div>
       </div>
     </div>
   </section>
@@ -442,7 +819,52 @@
       }
     ];
 
+    const products = [
+      {
+        name: "Classic Jar of Dirt",
+        description: "Our signature product. Simple, timeless, and packed with earthy potential.",
+        price: 4.99
+      },
+      {
+        name: "Premium Garden Dirt",
+        description: "Ideal for people who want their dirt to sound sophisticated.",
+        price: 7.49
+      },
+      {
+        name: "Infrastructure Support Dirt",
+        description: "A strong symbolic choice for builders, dreamers, and road appreciators.",
+        price: 9.99
+      },
+      {
+        name: "Leisure Dirt Deluxe",
+        description: "For those who respect playgrounds, trails, and baseball diamonds.",
+        price: 6.25
+      },
+      {
+        name: "Organic Earth Bundle",
+        description: "A premium dirt experience for fans of nature and dramatic presentation endings.",
+        price: 12.5
+      }
+    ];
+
     const reasonsGrid = document.getElementById('reasonsGrid');
+    const shopList = document.getElementById('shopList');
+    const overlayShopList = document.getElementById('overlayShopList');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutMessage = document.getElementById('checkoutMessage');
+    const floatingBuyTab = document.getElementById('floatingBuyTab');
+    const bottomBuyBtn = document.getElementById('bottomBuyBtn');
+    const shopOverlay = document.getElementById('shopOverlay');
+    const overlayClose = document.getElementById('overlayClose');
+    const overlayCartItems = document.getElementById('overlayCartItems');
+    const overlayCartTotal = document.getElementById('overlayCartTotal');
+    const overlayCheckoutBtn = document.getElementById('overlayCheckoutBtn');
+    const overlayCheckoutMessage = document.getElementById('overlayCheckoutMessage');
+
+    const cart = [];
 
     talkingPoints.forEach((point, index) => {
       const card = document.createElement('div');
@@ -454,6 +876,142 @@
         <div class="image-space">Image space for <strong style="margin-left: 4px;">${point.title}</strong></div>
       `;
       reasonsGrid.appendChild(card);
+    });
+
+    products.forEach((product, index) => {
+      const item = document.createElement('div');
+      item.className = 'shop-item';
+      item.innerHTML = `
+        <div>
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+        </div>
+        <div>
+          <div class="price">$${product.price.toFixed(2)}</div>
+          <button class="add-btn" data-index="${index}">Add to Cart</button>
+        </div>
+      `;
+      shopList.appendChild(item);
+
+      const overlayItem = document.createElement('div');
+      overlayItem.className = 'overlay-item';
+      overlayItem.innerHTML = `
+        <div>
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+        </div>
+        <div>
+          <div class="overlay-price">$${product.price.toFixed(2)}</div>
+          <button class="add-btn" data-index="${index}">Add to Cart</button>
+        </div>
+      `;
+      overlayShopList.appendChild(overlayItem);
+    });
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="cart-empty">Your cart is full of potential.</div>';
+        overlayCartItems.innerHTML = '<div class="cart-empty">Your popup cart is full of possibility.</div>';
+        cartTotal.textContent = '$0.00';
+        overlayCartTotal.textContent = '$0.00';
+        return;
+      }
+
+      const grouped = {};
+      cart.forEach(item => {
+        if (!grouped[item.name]) {
+          grouped[item.name] = { ...item, quantity: 0 };
+        }
+        grouped[item.name].quantity += 1;
+      });
+
+      cartItems.innerHTML = '';
+      overlayCartItems.innerHTML = '';
+      let total = 0;
+
+      Object.values(grouped).forEach(item => {
+        total += item.price * item.quantity;
+        const row = document.createElement('div');
+        row.className = 'cart-line';
+        row.innerHTML = `
+          <span>${item.name} x${item.quantity}</span>
+          <span>$${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+        cartItems.appendChild(row);
+
+        const overlayRow = document.createElement('div');
+        overlayRow.className = 'cart-line';
+        overlayRow.innerHTML = `
+          <span>${item.name} x${item.quantity}</span>
+          <span>$${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+        overlayCartItems.appendChild(overlayRow);
+      });
+
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+      overlayCartTotal.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function addProductToCart(index) {
+      cart.push(products[index]);
+      checkoutMessage.classList.remove('show');
+      overlayCheckoutMessage.classList.remove('show');
+      renderCart();
+    }
+
+    shopList.addEventListener('click', (event) => {
+      if (event.target.classList.contains('add-btn')) {
+        const index = Number(event.target.dataset.index);
+        addProductToCart(index);
+      }
+    });
+
+    overlayShopList.addEventListener('click', (event) => {
+      if (event.target.classList.contains('add-btn')) {
+        const index = Number(event.target.dataset.index);
+        addProductToCart(index);
+      }
+    });
+
+    clearCartBtn.addEventListener('click', () => {
+      cart.length = 0;
+      checkoutMessage.classList.remove('show');
+      overlayCheckoutMessage.classList.remove('show');
+      renderCart();
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      checkoutMessage.classList.add('show');
+    });
+
+    overlayCheckoutBtn.addEventListener('click', () => {
+      overlayCheckoutMessage.classList.add('show');
+    });
+
+    function openOverlay() {
+      shopOverlay.classList.add('show');
+      shopOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeOverlay() {
+      shopOverlay.classList.remove('show');
+      shopOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    floatingBuyTab.addEventListener('click', openOverlay);
+    bottomBuyBtn.addEventListener('click', openOverlay);
+    overlayClose.addEventListener('click', closeOverlay);
+
+    shopOverlay.addEventListener('click', (event) => {
+      if (event.target === shopOverlay) {
+        closeOverlay();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeOverlay();
+      }
     });
 
     const topButton = document.getElementById('topButton');
@@ -469,6 +1027,8 @@
     topButton.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    renderCart();
   </script>
 </body>
 </html>
