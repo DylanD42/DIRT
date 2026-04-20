@@ -1,11 +1,474 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Site</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy a Jar of Dirt</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #fef3c7, #f5f5f4, #ecfccb);
+      color: #292524;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fde68a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #b45309;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #44403c;
+      max-width: 650px;
+      margin-bottom: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #1c1917;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1c1917;
+      border: 1px solid #a8a29e;
+    }
+
+    .placeholder-box {
+      border: 4px dashed #f59e0b;
+      background: rgba(255,255,255,0.75);
+      padding: 24px;
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .placeholder-inner {
+      min-height: 360px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fef3c7, #d6d3d1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #57534e;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-top h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #b45309;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .section-note {
+      max-width: 380px;
+      color: #57534e;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      border: 1px solid #e7e5e4;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #44403c;
+      margin-bottom: 18px;
+    }
+
+    .image-space {
+      border: 2px dashed #a8a29e;
+      background: #fafaf9;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      color: #78716c;
+      font-size: 0.95rem;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-wrap {
+      background: #1c1917;
+      color: white;
+      border-radius: 32px;
+      padding: 36px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .gallery-wrap p {
+      color: #d6d3d1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-item {
+      min-height: 150px;
+      border-radius: 22px;
+      border: 2px dashed #57534e;
+      background: #292524;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #a8a29e;
+      padding: 12px;
+    }
+
+    .final-pitch {
+      background: rgba(254, 243, 199, 0.8);
+      border: 1px solid #fcd34d;
+      border-radius: 32px;
+      padding: 36px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    .final-pitch h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .final-pitch p {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .closing-line {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .top-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      border: none;
+      background: #1c1917;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .top-button.show {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-wrap {
+        padding: 24px;
+      }
+
+      .final-pitch,
+      .card,
+      .placeholder-box {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello world</h1>
-  <p>My GitHub page is live.</p>
+  <header>
+    <div class="hero container">
+      <div>
+        <span class="badge">Persuasive Presentation</span>
+        <h1>Buy a <span class="highlight">Jar of Dirt</span></h1>
+        <p>
+          It may sound silly at first, but dirt is one of the most useful, valuable,
+          and essential materials on Earth. From food and agriculture to foundations,
+          landscaping, and recreation, this humble jar holds more importance than people realize.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#reasons">See the Reasons</a>
+          <a class="btn btn-secondary" href="#gallery">Image Space</a>
+        </div>
+      </div>
+
+      <div class="placeholder-box">
+        <div class="placeholder-inner">
+          <div>
+            <div style="font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px;">Image Placeholder</div>
+            <div style="font-size: 1.8rem;">Add your main jar of dirt image here</div>
+            <div style="margin-top: 10px; font-size: 0.95rem; font-weight: normal;">Product shot, meme image, or presentation graphic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="reasons">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-label">Selling Points</div>
+          <h2>Why Dirt Matters</h2>
+        </div>
+        <p class="section-note">
+          Each point below can support a slide, a speaking section, or an image during your presentation.
+        </p>
+      </div>
+
+      <div class="grid" id="reasonsGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-wrap">
+        <div>
+          <div class="section-label" style="color:#fcd34d;">Visual Support</div>
+          <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px;">Leave Room for Photos, Charts, or Dirt Evidence</h2>
+          <p>
+            Use this section for side-by-side images during your presentation. You could add photos of farms,
+            gardens, houses, roads, parks, or even a dramatic close-up of the jar itself to make the pitch stronger.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">Image Placeholder 1</div>
+          <div class="gallery-item">Image Placeholder 2</div>
+          <div class="gallery-item">Image Placeholder 3</div>
+          <div class="gallery-item">Image Placeholder 4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="final-pitch">
+        <h2>Final Pitch</h2>
+        <p>
+          A jar of dirt is not just a jar of dirt. It represents food, growth, structure,
+          beauty, utility, and life itself. When you buy this jar, you are investing in one of the most organic,
+          foundational, and useful resources on the planet.
+        </p>
+        <div class="closing-line">Buy the jar. Support the ground beneath everything.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <div class="gallery-wrap">
+        <div>
+          <div class="section-label" style="color:#fcd34d;">Testimonials</div>
+          <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px;">What People Are Saying About Dirt</h2>
+          <p>
+            Hear from real people sharing their experiences with dirt. This video adds credibility, humor,
+            and personality to your presentation—perfect for convincing your audience.
+          </p>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:center;">
+          <!-- Replace the src below with your video file or YouTube embed -->
+          <video controls style="width:100%; max-width:500px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+            <source src="your-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="top-button" id="topButton">Top</button>
+
+  <script>
+    const talkingPoints = [
+      {
+        title: "Food",
+        text: "Dirt helps grow the food we depend on every day. Without healthy soil, crops struggle, gardens fail, and our dinner tables look a lot emptier. A jar of dirt represents the beginning of nearly every meal."
+      },
+      {
+        title: "Leisure",
+        text: "Dirt makes recreation possible. Parks, baseball fields, hiking trails, campgrounds, and even backyard fun all rely on the ground beneath us. Dirt is where memories, games, and adventures start."
+      },
+      {
+        title: "Infrastructure",
+        text: "Roads, bridges, sidewalks, and buildings all depend on land that can support them. Dirt is the hidden base layer that helps society function. It may not get the spotlight, but it carries the weight of daily life."
+      },
+      {
+        title: "Landscaping/Gardening",
+        text: "Beautiful lawns, flower beds, gardens, and outdoor spaces all begin with good soil. Dirt helps transform plain spaces into welcoming places, whether at home, in public parks, or around businesses."
+      },
+      {
+        title: "Resourceful/Convenient",
+        text: "Dirt is one of the most useful and accessible materials on Earth. It can fill holes, support growth, shape land, and serve countless practical purposes. Few resources are as available and adaptable."
+      },
+      {
+        title: "Agriculture",
+        text: "Agriculture depends on soil quality. Farmers rely on dirt to grow crops, feed livestock, and support the food economy. A jar of dirt may look simple, but it represents one of humanity’s oldest and most important tools."
+      },
+      {
+        title: "Foundation",
+        text: "Everything must stand on something. Dirt literally provides the foundation for homes, schools, stores, farms, and cities. It supports structures both physically and economically."
+      },
+      {
+        title: "Earth’s Most Organic Source",
+        text: "Dirt is natural, essential, and deeply connected to life itself. It is one of Earth’s most organic resources, made from minerals, decomposed material, and living organisms working together in balance."
+      }
+    ];
+
+    const reasonsGrid = document.getElementById('reasonsGrid');
+
+    talkingPoints.forEach((point, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-number">${index + 1}</div>
+        <h3>${point.title}</h3>
+        <p>${point.text}</p>
+        <div class="image-space">Image space for <strong style="margin-left: 4px;">${point.title}</strong></div>
+      `;
+      reasonsGrid.appendChild(card);
+    });
+
+    const topButton = document.getElementById('topButton');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        topButton.classList.add('show');
+      } else {
+        topButton.classList.remove('show');
+      }
+    });
+
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 </body>
 </html>
